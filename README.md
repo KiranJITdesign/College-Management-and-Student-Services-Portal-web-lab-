@@ -192,5 +192,4 @@ Ready for any PHP 8+ and MySQL/MariaDB host (such as **InfinityFree**, **Hosting
 2. Import `sql/database.sql` via phpMyAdmin (skip `CREATE DATABASE` / `USE` if your host pre-creates the DB), or upload the files and visit `https://your-domain/setup.php`.
 3. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` in your host's environment variables (or update `config/db.php`).
 4. Open the live URL and verify form submissions, fee receipts, leave requests, and profile updates.
-#   C o l l e g e - M a n a g e m e n t - a n d - S t u d e n t - S e r v i c e s - P o r t a l - w e b - l a b -  
- 
+#
