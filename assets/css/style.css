@@ -48,6 +48,7 @@ html {
 }
 
 body {
+    position: relative;
     margin: 0;
     min-height: 100vh;
     font-family: var(--font-sans);
@@ -56,9 +57,16 @@ body {
     line-height: 1.5;
     overflow-x: hidden;
     background-color: var(--bg-obsidian);
-    background-image:
-        radial-gradient(at 14% 10%, rgba(28, 57, 65, 0.38) 0px, transparent 50%),
-        radial-gradient(at 88% 82%, rgba(53, 203, 248, 0.08) 0px, transparent 48%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('../images/jit-campus-bg.jpg') center center / cover no-repeat;
+    opacity: 0.4;
 }
 
 button:focus:not(:focus-visible),
@@ -118,7 +126,9 @@ body.modal-open {
     justify-content: space-between;
     gap: 1rem;
     z-index: 180;
-    background: var(--bg-sidebar);
+    background: rgba(16, 27, 32, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-right: 1px solid var(--border-subtle);
 }
 
@@ -346,15 +356,15 @@ body.modal-open {
     top: 0;
     z-index: 150;
     padding: 0.78rem 1.4rem;
-    background: rgba(11, 12, 16, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(11, 12, 16, 0.68);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .glass-topbar.is-scrolled {
-    background: rgba(11, 12, 16, 0.94);
+    background: rgba(11, 12, 16, 0.84);
     border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -491,12 +501,14 @@ body.modal-open {
     font-weight: 750;
     letter-spacing: -0.02em;
     color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
 }
 
 .section-desc {
     margin: 0.16rem 0 0;
     font-size: 0.89rem;
-    color: var(--text-muted);
+    color: #d5e3e8;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
 .quick-actions {
@@ -531,7 +543,9 @@ body.modal-open {
 }
 
 .bento-dark {
-    background: var(--bg-bento-dark);
+    background: rgba(24, 51, 59, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: var(--text-main);
 }
 
@@ -882,7 +896,9 @@ body.modal-open {
    Standard Bento Cards, Metric Grids & Info Lists (All Other Modules)
    ========================================================================== */
 .card {
-    background: var(--bg-bento-dark);
+    background: rgba(24, 51, 59, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-bento);
     padding: 1.2rem;
@@ -1623,6 +1639,10 @@ tbody tr:hover {
         grid-column: auto;
         grid-row: auto;
     }
+    .bento-right-stack .bento-mini {
+        min-height: 92px;
+        padding-bottom: 0.9rem;
+    }
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1823,6 +1843,9 @@ tbody tr:hover {
     body {
         background: #ffffff;
         color: #000000;
+    }
+    body::before {
+        display: none !important;
     }
     .app-shell {
         display: block;
