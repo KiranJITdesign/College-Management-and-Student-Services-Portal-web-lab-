@@ -635,31 +635,7 @@ body.modal-open {
     gap: 0.7rem;
 }
 
-/* Bento Card Inner Graphics & Typography */
-.bento-wave-line {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.bento-light-wave {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 76%;
-    pointer-events: none;
-}
-
-.bento-dark-wave {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
+/* Bento Card Typography */
 
 .bento-head {
     position: relative;
@@ -706,10 +682,6 @@ body.modal-open {
 .bento-light-bottom {
     position: relative;
     z-index: 1;
-    background: rgba(243, 243, 250, 0.9);
-    border-radius: 12px;
-    padding: 0.55rem 0.75rem;
-    backdrop-filter: blur(6px);
 }
 
 .bento-light .progress-track {

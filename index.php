@@ -169,9 +169,6 @@
             <div class="bento-board">
                 <!-- Tile 1: Wide Dark Teal Total Fee Card -->
                 <article class="bento-card bento-dark bento-total-fee">
-                    <svg class="bento-wave-line" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M0 95 Q 35 65, 70 78 T 140 52 T 215 68 T 285 28 T 360 46" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8"/>
-                    </svg>
                     <div class="bento-head">
                         <span class="bento-label">Total Course Fee</span>
                         <span class="bento-tag" id="dashCourseName">Course: --</span>
@@ -179,18 +176,8 @@
                     <div class="bento-hero-num" id="dashTotalFee">₹0.00</div>
                 </article>
 
-                <!-- Tile 2: Tall Off-White Contrast Amount Paid Card with Stepped Wave -->
+                <!-- Tile 2: Tall Off-White Contrast Amount Paid Card -->
                 <article class="bento-card bento-light bento-paid-fee">
-                    <svg class="bento-light-wave" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="bentoWaveGrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#2c4e59"/>
-                                <stop offset="100%" stop-color="#132229"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M0 165 C 45 140, 50 110, 95 112 C 135 114, 140 72, 185 75 C 228 78, 232 32, 275 34 C 300 35, 310 18, 320 12 L 320 180 L 0 180 Z" fill="url(#bentoWaveGrad)"/>
-                        <path d="M0 156 C 45 130, 50 100, 95 102 C 135 104, 140 62, 185 65 C 228 68, 232 22, 275 24 C 300 25, 310 10, 320 4" fill="none" stroke="rgba(44,78,89,0.22)" stroke-width="2"/>
-                    </svg>
                     <div class="bento-head">
                         <span class="bento-label">Amount Paid</span>
                         <span class="bento-tag-dark" id="dashPaymentCount">0 transaction(s)</span>
@@ -280,11 +267,8 @@
                     </button>
                 </article>
 
-                <!-- Bottom Right Dark Bento Leave Summary & Wave Art -->
+                <!-- Bottom Right Dark Bento Leave Summary -->
                 <article class="bento-card bento-dark bento-leave-banner">
-                    <svg class="bento-dark-wave" viewBox="0 0 420 140" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M120 140 C 160 80, 210 110, 255 62 C 295 20, 345 45, 420 0 L 420 140 Z" fill="rgba(10, 22, 27, 0.55)"/>
-                    </svg>
                     <div class="bento-head">
                         <div>
                             <span class="bento-label">Leave Activity Overview</span>
