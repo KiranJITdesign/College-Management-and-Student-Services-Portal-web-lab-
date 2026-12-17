@@ -165,59 +165,135 @@
                 </div>
             </div>
 
-            <!-- Summary Metric Cards -->
-            <div class="stats-grid">
-                <article class="stat-card">
-                    <span class="stat-label">Admission Status</span>
-                    <div class="stat-value" id="dashAdmissionStatus">--</div>
-                    <span class="stat-meta" id="dashApplicationNo">Application No: --</span>
-                </article>
-                <article class="stat-card">
-                    <span class="stat-label">Total Course Fee</span>
-                    <div class="stat-value" id="dashTotalFee">₹0.00</div>
-                    <span class="stat-meta" id="dashCourseName">Course: --</span>
-                </article>
-                <article class="stat-card stat-card-success">
-                    <span class="stat-label">Amount Paid</span>
-                    <div class="stat-value" id="dashAmountPaid">₹0.00</div>
-                    <span class="stat-meta" id="dashPaymentCount">0 transaction(s)</span>
-                </article>
-                <article class="stat-card stat-card-warn">
-                    <span class="stat-label">Pending Fee</span>
-                    <div class="stat-value" id="dashPendingFee">₹0.00</div>
-                    <div class="progress-track" aria-label="Fee Payment Progress">
-                        <div class="progress-fill" id="dashFeeProgress" style="width: 0%;"></div>
+            <!-- Asymmetric Bento Grid Hero (Inspired by Dark Teal + Cyan + Contrast Bento UI) -->
+            <div class="bento-board">
+                <!-- Tile 1: Wide Dark Teal Total Fee Card -->
+                <article class="bento-card bento-dark bento-total-fee">
+                    <svg class="bento-wave-line" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0 95 Q 35 65, 70 78 T 140 52 T 215 68 T 285 28 T 360 46" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8"/>
+                    </svg>
+                    <div class="bento-head">
+                        <span class="bento-label">Total Course Fee</span>
+                        <span class="bento-tag" id="dashCourseName">Course: --</span>
                     </div>
-                </article>
-            </div>
-
-            <!-- Student Info & Leave Summary Cards -->
-            <div class="grid-two">
-                <article class="card">
-                    <div class="card-header">
-                        <h3>Student Information</h3>
-                        <button type="button" class="btn-link goto-tab" data-tab="profile">Edit Profile &rarr;</button>
-                    </div>
-                    <dl class="info-list" id="dashStudentInfo">
-                        <div><dt>Full Name</dt><dd id="dashName">--</dd></div>
-                        <div><dt>Register No</dt><dd id="dashRegNo">--</dd></div>
-                        <div><dt>Program / Course</dt><dd id="dashCourseFull">--</dd></div>
-                        <div><dt>Study Mode</dt><dd id="dashStudyMode">--</dd></div>
-                        <div><dt>Email ID</dt><dd id="dashEmail">--</dd></div>
-                        <div><dt>Mobile</dt><dd id="dashMobile">--</dd></div>
-                    </dl>
+                    <div class="bento-hero-num" id="dashTotalFee">₹0.00</div>
                 </article>
 
-                <article class="card">
-                    <div class="card-header">
-                        <h3>Leave Application Status</h3>
-                        <button type="button" class="btn-link goto-tab" data-tab="leave">Apply / View &rarr;</button>
+                <!-- Tile 2: Tall Off-White Contrast Amount Paid Card with Stepped Wave -->
+                <article class="bento-card bento-light bento-paid-fee">
+                    <svg class="bento-light-wave" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="bentoWaveGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2c4e59"/>
+                                <stop offset="100%" stop-color="#132229"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 165 C 45 140, 50 110, 95 112 C 135 114, 140 72, 185 75 C 228 78, 232 32, 275 34 C 300 35, 310 18, 320 12 L 320 180 L 0 180 Z" fill="url(#bentoWaveGrad)"/>
+                        <path d="M0 156 C 45 130, 50 100, 95 102 C 135 104, 140 62, 185 65 C 228 68, 232 22, 275 24 C 300 25, 310 10, 320 4" fill="none" stroke="rgba(44,78,89,0.22)" stroke-width="2"/>
+                    </svg>
+                    <div class="bento-head">
+                        <span class="bento-label">Amount Paid</span>
+                        <span class="bento-tag-dark" id="dashPaymentCount">0 transaction(s)</span>
                     </div>
-                    <div class="leave-counts">
-                        <div class="leave-pill"><strong id="dashLeaveTotal">0</strong><span>Total</span></div>
-                        <div class="leave-pill pill-pending"><strong id="dashLeavePending">0</strong><span>Pending</span></div>
-                        <div class="leave-pill pill-approved"><strong id="dashLeaveApproved">0</strong><span>Approved</span></div>
-                        <div class="leave-pill pill-rejected"><strong id="dashLeaveRejected">0</strong><span>Rejected</span></div>
+                    <div class="bento-light-bottom">
+                        <div class="bento-hero-num" id="dashAmountPaid">₹0.00</div>
+                        <div class="progress-track" aria-label="Fee Payment Progress">
+                            <div class="progress-fill" id="dashFeeProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tile 3: Right Mini Bento Stack (Admission Status + Leave Metrics) -->
+                <div class="bento-right-stack">
+                    <article class="bento-card bento-dark bento-mini bento-mini-1">
+                        <span class="live-pill">LIVE</span>
+                        <span class="bento-mini-label">Admission</span>
+                        <div class="bento-mini-status" id="dashAdmissionStatus">--</div>
+                        <span class="bento-mini-sub mono-code" id="dashApplicationNo">App No: --</span>
+                    </article>
+
+                    <article class="bento-card bento-dark bento-mini bento-mini-2">
+                        <span class="bento-mini-label">Total Leaves</span>
+                        <div class="bento-mini-stat">
+                            <span class="mini-icon-ring" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+                            </span>
+                            <strong id="dashLeaveTotal">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="bento-card bento-dark bento-mini bento-mini-3">
+                        <span class="bento-mini-label">Approved Leaves</span>
+                        <div class="bento-mini-stat">
+                            <span class="mini-icon-ring" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <strong id="dashLeaveApproved">0</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tile 4: Electric Cyan Pending Fee Hero Card -->
+                <article class="bento-card bento-cyan bento-pending-fee">
+                    <div>
+                        <span class="bento-cyan-label">Pending Fee Balance</span>
+                        <div class="bento-cyan-num" id="dashPendingFee">₹0.00</div>
+                    </div>
+                    <button type="button" class="bento-cyan-cta goto-tab" data-tab="fees">Pay Pending Fee &rarr;</button>
+                </article>
+
+                <!-- Tile 5 & 6: Mid Stack (Cyan Profile Tile + Dark Status Ring Tile) -->
+                <div class="bento-mid-stack">
+                    <article class="bento-card bento-cyan bento-profile-tile">
+                        <button type="button" class="bento-tile-btn goto-tab" data-tab="profile">
+                            <span class="bento-tile-title">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+                                Profile
+                            </span>
+                            <span class="bento-tile-hint">Edit details &rarr;</span>
+                        </button>
+                    </article>
+
+                    <article class="bento-card bento-dark bento-ring-tile bento-ring-status">
+                        <button type="button" class="bento-ring-btn goto-tab" data-tab="status">
+                            <span class="bento-circle-ring">Status</span>
+                        </button>
+                    </article>
+                </div>
+
+                <!-- Bottom Row Circular Ring Shortcuts -->
+                <article class="bento-card bento-dark bento-ring-tile bento-ring-adm">
+                    <button type="button" class="bento-ring-btn goto-tab" data-tab="admission">
+                        <span class="bento-circle-ring">Admit</span>
+                    </button>
+                </article>
+
+                <article class="bento-card bento-dark bento-ring-tile bento-ring-fee">
+                    <button type="button" class="bento-ring-btn goto-tab" data-tab="fees">
+                        <span class="bento-circle-ring">Fees</span>
+                    </button>
+                </article>
+
+                <article class="bento-card bento-dark bento-ring-tile bento-ring-leave">
+                    <button type="button" class="bento-ring-btn goto-tab" data-tab="leave">
+                        <span class="bento-circle-ring">Leave</span>
+                    </button>
+                </article>
+
+                <!-- Bottom Right Dark Bento Leave Summary & Wave Art -->
+                <article class="bento-card bento-dark bento-leave-banner">
+                    <svg class="bento-dark-wave" viewBox="0 0 420 140" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M120 140 C 160 80, 210 110, 255 62 C 295 20, 345 45, 420 0 L 420 140 Z" fill="rgba(10, 22, 27, 0.55)"/>
+                    </svg>
+                    <div class="bento-head">
+                        <div>
+                            <span class="bento-label">Leave Activity Overview</span>
+                            <div class="bento-mini-counts">
+                                <span>Pending: <strong id="dashLeavePending">0</strong></span>
+                                <span>&bull; Rejected: <strong id="dashLeaveRejected">0</strong></span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-link goto-tab" data-tab="leave">Manage Leaves &rarr;</button>
                     </div>
                     <div class="latest-leave-box" id="dashLatestLeave">
                         No leave requests submitted yet.
@@ -225,8 +301,23 @@
                 </article>
             </div>
 
-            <!-- Recent Activity Tables -->
-            <div class="grid-two">
+            <!-- Student Info & Recent Activity Bento Row -->
+            <div class="grid-three-bento">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Student Information</h3>
+                        <button type="button" class="btn-link goto-tab" data-tab="profile">Edit &rarr;</button>
+                    </div>
+                    <dl class="info-list" id="dashStudentInfo">
+                        <div><dt>Full Name</dt><dd id="dashName">--</dd></div>
+                        <div><dt>Register No</dt><dd id="dashRegNo">--</dd></div>
+                        <div><dt>Course</dt><dd id="dashCourseFull">--</dd></div>
+                        <div><dt>Study Mode</dt><dd id="dashStudyMode">--</dd></div>
+                        <div><dt>Email ID</dt><dd id="dashEmail">--</dd></div>
+                        <div><dt>Mobile</dt><dd id="dashMobile">--</dd></div>
+                    </dl>
+                </article>
+
                 <article class="card">
                     <div class="card-header">
                         <h3>Recent Fee Payments</h3>

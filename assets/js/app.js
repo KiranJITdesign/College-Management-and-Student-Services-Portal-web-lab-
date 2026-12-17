@@ -302,7 +302,7 @@
                 $('#sidebarStudentMeta').text(s.register_no + ' • ' + s.course_code);
 
                 $('#dashAdmissionStatus').html(badgeHtml(s.admission_status || 'Pending'));
-                $('#dashApplicationNo').text('App No: ' + (s.application_no || '--'));
+                $('#dashApplicationNo').text(s.application_no || '--');
                 $('#dashTotalFee').text(formatCurrency(s.total_fee));
                 $('#dashCourseName').text(s.course_code + ' (' + s.duration_years + ' Yrs)');
                 $('#dashAmountPaid').text(formatCurrency(s.amount_paid));
