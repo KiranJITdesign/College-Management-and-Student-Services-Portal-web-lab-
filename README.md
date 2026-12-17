@@ -26,6 +26,9 @@
 - 🔍 **Instant Quick Search**: Search across modules, courses, students, and reference numbers right from the sidebar or mobile Search Orb.
 - 📱 **Adaptive Desktop & Mobile Design**: Built cleanly with CSS Grid, `SF Pro` / `SF Mono` / `New York` font stacks, and offline-ready local jQuery 3.7.1.
 
+
+<img width="1916" height="971" alt="image" src="https://github.com/user-attachments/assets/47dc7bbc-4e63-4e05-9b5f-c3ae5a8215ab" />
+
 ---
 
 ## 🧩 Portal Modules
