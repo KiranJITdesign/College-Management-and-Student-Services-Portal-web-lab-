@@ -1,0 +1,14 @@
+# Local database credentials override (use environment variables or config/db.php in production)
+config/db.local.php
+.env
+.env.*
+
+# Logs & OS metadata
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/

@@ -80,11 +80,13 @@
     function openModal(title, htmlContent) {
         $('#modalTitle').text(title);
         $('#modalBody').html(htmlContent);
-        $('#detailModal').removeClass('hidden').hide().fadeIn(150);
+        $('body').addClass('modal-open');
+        $('#detailModal').removeClass('hidden').hide().fadeIn(180);
     }
 
     function closeModal() {
-        $('#detailModal').fadeOut(120, function () {
+        $('body').removeClass('modal-open');
+        $('#detailModal').fadeOut(140, function () {
             $(this).addClass('hidden');
         });
     }
@@ -195,14 +197,15 @@
             tabName = 'dashboard';
         }
 
-        $('.nav-tab').removeClass('active').attr('aria-selected', 'false');
+        $('.nav-tab, .mobile-tab-btn').removeClass('active').attr('aria-selected', 'false');
         $('.nav-tab[data-tab="' + tabName + '"]').addClass('active').attr('aria-selected', 'true');
+        $('.mobile-tab-btn[data-tab="' + tabName + '"]').addClass('active').attr('aria-selected', 'true');
 
         $('.tab-panel').removeClass('active');
         $('#tab-' + tabName).addClass('active');
 
-        $('#mainNav').removeClass('open');
-        $('#mobileMenuToggle').attr('aria-expanded', 'false');
+        $('#searchResultsPopover, #mobileSearchDrawer').addClass('hidden');
+        $('#mobileSearchBtn').attr('aria-expanded', 'false');
 
         if (window.location.hash !== '#' + tabName) {
             window.history.replaceState(null, '', '#' + tabName);
@@ -293,8 +296,10 @@
                 }
 
                 $('#welcomeMessage').html(
-                    'Hello, <strong>' + escapeHtml(s.student_name) + '</strong> (' + escapeHtml(s.register_no) + ')'
+                    'Hello, <strong>' + escapeHtml(s.student_name) + '</strong> (<span class="mono-code">' + escapeHtml(s.register_no) + '</span>)'
                 );
+                $('#sidebarStudentName').text(s.student_name);
+                $('#sidebarStudentMeta').text(s.register_no + ' • ' + s.course_code);
 
                 $('#dashAdmissionStatus').html(badgeHtml(s.admission_status || 'Pending'));
                 $('#dashApplicationNo').text('App No: ' + (s.application_no || '--'));
@@ -727,18 +732,147 @@
     }
 
     // -------------------------------------------------------------------------
+    // Liquid Glass Quick Search (Modules, Students, Courses, Recent Records)
+    // -------------------------------------------------------------------------
+    function buildSearchMatches(query) {
+        const q = $.trim(query).toLowerCase();
+        if (!q) {
+            return [];
+        }
+
+        const modules = [
+            { label: 'Home / Dashboard', tag: 'Module', tab: 'dashboard' },
+            { label: 'Admission & Registration Form', tag: 'Module', tab: 'admission' },
+            { label: 'Fee Payment & Calculator', tag: 'Module', tab: 'fees' },
+            { label: 'Leave Application Request', tag: 'Module', tab: 'leave' },
+            { label: 'Student Profile & Guardian Info', tag: 'Module', tab: 'profile' },
+            { label: 'Application & Request Status', tag: 'Module', tab: 'status' }
+        ];
+
+        const matches = [];
+        $.each(modules, function (_, m) {
+            if (m.label.toLowerCase().indexOf(q) !== -1) {
+                matches.push(m);
+            }
+        });
+
+        $.each(state.students, function (_, st) {
+            const text = st.student_name + ' ' + st.register_no + ' ' + st.course_code;
+            if (text.toLowerCase().indexOf(q) !== -1) {
+                matches.push({
+                    label: st.student_name + ' (' + st.register_no + ')',
+                    tag: 'Student',
+                    studentId: st.student_id
+                });
+            }
+        });
+
+        $.each(state.courses, function (_, c) {
+            const text = c.course_code + ' ' + c.course_name;
+            if (text.toLowerCase().indexOf(q) !== -1) {
+                matches.push({
+                    label: c.course_code + ' - ' + c.course_name,
+                    tag: 'Course',
+                    tab: 'admission'
+                });
+            }
+        });
+
+        if (state.activeSummary && state.activeSummary.application_no &&
+            state.activeSummary.application_no.toLowerCase().indexOf(q) !== -1) {
+            matches.push({
+                label: 'Admission ' + state.activeSummary.application_no,
+                tag: 'Summary',
+                admissionId: state.activeSummary.admission_id
+            });
+        }
+
+        return matches.slice(0, 7);
+    }
+
+    function renderSearchPopover($container, matches) {
+        $container.empty();
+        if (!matches.length) {
+            $container.append('<div class="search-result-item" style="cursor:default;color:#64748b;">No matching records or modules</div>');
+            $container.removeClass('hidden');
+            return;
+        }
+        $.each(matches, function (_, item) {
+            const $btn = $('<button>', { type: 'button', class: 'search-result-item' })
+                .append($('<span>').text(item.label))
+                .append($('<span>', { class: 'search-result-tag' }).text(item.tag));
+
+            $btn.on('click', function () {
+                if (item.tab) {
+                    switchTab(item.tab);
+                } else if (item.studentId) {
+                    $('#activeStudentSelect').val(String(item.studentId)).trigger('change');
+                } else if (item.admissionId) {
+                    switchTab('status');
+                }
+                $('#portalSearchInput, #mobileSearchInput').val('');
+                $('#searchResultsPopover, #mobileSearchResults, #mobileSearchDrawer').addClass('hidden');
+                $('#mobileSearchBtn').attr('aria-expanded', 'false');
+            });
+            $container.append($btn);
+        });
+        $container.removeClass('hidden');
+    }
+
+    // -------------------------------------------------------------------------
     // Document Ready & Event Bindings
     // -------------------------------------------------------------------------
     $(function () {
-        // Navigation Tabs
-        $('.nav-tab, .goto-tab').on('click', function () {
+        // Navigation Tabs (Sidebar, Quick Actions & Mobile Liquid Glass Dock)
+        $('.nav-tab, .mobile-tab-btn, .goto-tab').on('click', function () {
             switchTab($(this).data('tab'));
         });
 
-        $('#mobileMenuToggle').on('click', function () {
-            const $nav = $('#mainNav');
-            $nav.toggleClass('open');
-            $(this).attr('aria-expanded', $nav.hasClass('open') ? 'true' : 'false');
+        // Floating Header Scroll-Edge Opacity Transition
+        $(window).on('scroll', function () {
+            $('#glassTopbar').toggleClass('is-scrolled', $(window).scrollTop() > 10);
+        });
+
+        // Desktop Sidebar Search
+        $('#portalSearchInput').on('input focus', function () {
+            const val = $(this).val();
+            if (!$.trim(val)) {
+                $('#searchResultsPopover').addClass('hidden');
+                return;
+            }
+            renderSearchPopover($('#searchResultsPopover'), buildSearchMatches(val));
+        });
+
+        // iOS Mobile Search Orb & Drawer
+        $('#mobileSearchBtn').on('click', function () {
+            const $drawer = $('#mobileSearchDrawer');
+            const willOpen = $drawer.hasClass('hidden');
+            $drawer.toggleClass('hidden', !willOpen);
+            $(this).attr('aria-expanded', willOpen ? 'true' : 'false');
+            if (willOpen) {
+                $('#mobileSearchInput').trigger('focus');
+            }
+        });
+
+        $('#closeMobileSearchBtn').on('click', function () {
+            $('#mobileSearchInput').val('');
+            $('#mobileSearchResults, #mobileSearchDrawer').addClass('hidden');
+            $('#mobileSearchBtn').attr('aria-expanded', 'false');
+        });
+
+        $('#mobileSearchInput').on('input', function () {
+            const val = $(this).val();
+            if (!$.trim(val)) {
+                $('#mobileSearchResults').addClass('hidden');
+                return;
+            }
+            renderSearchPopover($('#mobileSearchResults'), buildSearchMatches(val));
+        });
+
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('.glass-search-wrap').length) {
+                $('#searchResultsPopover').addClass('hidden');
+            }
         });
 
         $('#closeGlobalAlert').on('click', function () {
